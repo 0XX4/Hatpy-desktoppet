@@ -299,3 +299,5 @@ MIT License（详见 [LICENSE](LICENSE)）。
 Made by XX。
 
 为韩志薰粉丝二创，不作任何商业用途；角色形象素材版权归 Pledis 所有。
+한지훈 팬의 2차 창작물이며 상업적 용도로 사용하지 않습니다. 캐릭터 이미지 소재 저작권은 Pledis에 있습니다.
+Fan-made creation for Han Jihoon's fans, for non-commercial use only; the copyright of the character image materials belongs to Pledis.
