@@ -90,8 +90,9 @@ macOS 版是已经打包好的 `hatpy-desktoppet.app`，解压即可使用，不
 
 | 芯片 | 下载文件 |
 | --- | --- |
-| Apple Silicon（M1 / M2 / M3 / M4） | `hatpy-desktoppet-1.4.3-mac-arm64.zip` |
-| Intel Mac | `hatpy-desktoppet-1.4.3-mac-x64.zip` |
+| Apple Silicon（M1 / M2 / M3 / M4） | [hatpy-desktoppet-1.4.3-mac-arm64.zip](../../releases/latest/download/hatpy-desktoppet-1.4.3-mac-arm64.zip) |
+| Intel Mac | [hatpy-desktoppet-1.4.3-mac-x64.zip](../../releases/latest/download/hatpy-desktoppet-1.4.3-mac-x64.zip) |
+
 
 安装步骤：
 
