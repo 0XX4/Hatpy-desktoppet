@@ -1,13 +1,14 @@
 [README.md](https://github.com/user-attachments/files/35601265/README.md)
+
 # hatpy桌宠
 
 ![版本](https://img.shields.io/badge/version-1.4.3-blue)
 
-![平台](https://img.shields.io/badge/platform-Windows%2010%2F11-blue)
+![平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-blue)
 
 ![许可](https://img.shields.io/badge/license-MIT-green)
 
-一只戴着蓝色水母头套的白色小狗，住在你的 Windows 桌面上。它透明置顶、可以拖拽和缩放，会睡觉、会撒娇，也会在你连续工作太久时提醒你休息。
+一只戴着蓝色水母头套的白色小狗，住在你的 Windows 或 macOS 桌面上。它透明置顶、可以拖拽和缩放，会睡觉、会撒娇，也会在你连续工作太久时提醒你休息。
 
 本项目基于 Electron 打包，安装后无需额外安装 Node.js 或 Python，双击即可运行。
 
@@ -58,9 +59,9 @@
 
 ## 下载与安装
 
-支持 **Windows 10 / 11 x64**。请选择以下任一方式。
+支持 **Windows 10 / 11 x64** 与 **macOS**（Apple Silicon / Intel）。请选择以下任一方式。
 
-
+> 下面的下载链接指向本仓库**最新 Release** 的附件；需要先发布 Release，链接才会生效，否则会显示 404。
 
 ### 方式一：安装包（推荐大多数用户）
 
@@ -76,12 +77,38 @@
 ### 方式二：便携版（免安装）
 
 1. 下载便携版：[hatpy-desktoppet-1.4.3.zip](../../releases/latest/download/hatpy-desktoppet-1.4.3.zip) 并解压。
-2. 进入解压目录，双击 `水母狗桌宠.exe` 即可运行。
+2. 进入解压目录，双击 `hatpy-desktoppet.exe` 即可运行。
 3. 不需要安装，也不会向注册表写入安装信息。
 4. 如需开机自启，右键小狗或托盘图标勾选“开机自启动”即可，路径会指向当前 exe。
-5. 如需桌面快捷方式，右键 `水母狗桌宠.exe` → **发送到 → 桌面快捷方式**。
+5. 如需桌面快捷方式，右键 `hatpy-desktoppet.exe` → **发送到 → 桌面快捷方式**。
 
 便携版适合 C 盘空间不足，或安装器无法正常解压的用户。
+
+### 方式三：macOS
+
+macOS 版是已经打包好的 `hatpy-desktoppet.app`，解压即可使用，不需要安装向导。请根据芯片选择：
+
+| 芯片 | 下载文件 |
+| --- | --- |
+| Apple Silicon（M1 / M2 / M3 / M4） | `hatpy-desktoppet-1.4.3-mac-arm64.zip` |
+| Intel Mac | `hatpy-desktoppet-1.4.3-mac-x64.zip` |
+
+安装步骤：
+
+1. 下载对应芯片的 zip 并解压，得到 `hatpy-desktoppet.app`。
+2. 把它拖进「应用程序」文件夹（也可以直接双击运行）。
+3. 首次打开时，按住 `Control` 点击图标 → 选择「打开」→ 在弹窗中再次确认「打开」。
+4. 如果系统仍拦截，打开「系统设置 → 隐私与安全性」，在「安全性」一栏点击「仍要打开」；或在终端执行：
+
+```bash
+xattr -cr /Applications/hatpy-desktoppet.app
+```
+
+说明：
+
+- macOS 版未经 Apple 签名和公证，属于上述正常的放行流程。
+- 程序不会出现在 Dock 中，请通过屏幕顶部菜单栏的小狗图标打开右键菜单。
+- 受 macOS 系统限制，全屏独占应用上可能无法保持置顶。
 
 ---
 
@@ -149,7 +176,8 @@
 设置保存在：
 
 ```text
-%APPDATA%\jellyfish-dog-pet\pet-settings.json
+Windows: %APPDATA%\jellyfish-dog-pet\pet-settings.json
+macOS:   ~/Library/Application Support/jellyfish-dog-pet/pet-settings.json
 ```
 
 示例：
@@ -251,11 +279,12 @@ set TMP=D:\Temp
 ```bash
 npm install
 npm start        # 开发预览
-npm run build    # 生成 Windows x64 安装包，输出到 dist/
-npm run pack     # 仅生成免安装目录，输出到 dist/win-unpacked/
+npm run build       # 生成 Windows x64 安装包，输出到 dist/
+npm run build:mac   # 生成 macOS 目标（electron-builder 官方仅支持在 macOS 主机上构建）
+npm run pack        # 仅生成免安装目录，输出到 dist/win-unpacked/
 ```
 
-生成的安装包名称格式为：
+本项目已附带预编译的 macOS `arm64` / `x64` 应用包，无需自行在 Mac 上构建。生成的安装包名称格式为：
 
 ```text
 hatpy-desktoppet-<version>.exe
@@ -282,12 +311,15 @@ jellyfish-dog-pet/
 ## 卸载
 
 - Windows 设置 → 应用 → 安装的应用 → 找到“水母狗桌宠” → 卸载；
-- 或运行安装目录下的 `unins000.exe（或显示为Uninstall水母狗桌宠.exe）`。
+- 或运行安装目录下的 `unins000.exe`（在应用列表中显示为“水母狗桌宠”）。
+
+- macOS：右键菜单栏小狗选择「退出」，然后把 `hatpy-desktoppet.app` 移到废纸篓即可。
 
 便携版直接删除所在文件夹即可。设置文件可自行删除：
 
 ```text
-%APPDATA%\jellyfish-dog-pet\pet-settings.json
+Windows: %APPDATA%\jellyfish-dog-pet\pet-settings.json
+macOS:   ~/Library/Application Support/jellyfish-dog-pet/pet-settings.json
 ```
 
 ---
@@ -299,5 +331,7 @@ MIT License（详见 [LICENSE](LICENSE)）。
 Made by XX。
 
 为韩志薰粉丝二创，不作任何商业用途；角色形象素材版权归 Pledis 所有。
-한지훈 팬의 2차 창작물이며 상업적 용도로 사용하지 않습니다. 캐릭터 이미지 소재 저작권은 Pledis에 있습니다.
-Fan-made creation for Han Jihoon's fans, for non-commercial use only; the copyright of the character image materials belongs to Pledis.
+
+日本語: 韓志薫のファンによる二次創作です。商用利用は禁止されています。キャラクター画像の著作権は Pledis に属します。
+
+English: Fan-made creation for Han Jihoon's fans, for non-commercial use only; the copyright of the character image materials belongs to Pledis.
