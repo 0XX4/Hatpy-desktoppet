@@ -1,0 +1,328 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.stage {
+  position: relative;
+  width: 189px;
+  height: 209px;
+  perspective: 800px;
+}
+
+.pet {
+  position: absolute;
+  left: 20px;
+  bottom: 12px;
+  width: 149px;
+  height: 149px;
+  cursor: grab;
+  transform-origin: 50% 90%;
+  will-change: transform;
+}
+
+.pet.idle { animation: idle 2.6s ease-in-out infinite; }
+.pet.wave { animation: wave .9s ease-in-out; }
+.pet.jump { animation: jump .9s ease-in-out; }
+.pet.walk { animation: walk 1.2s ease-in-out; }
+.pet.spin { animation: spin 1.2s ease-in-out; }
+.pet.handstand { animation: handstand 3.2s ease-in-out; }
+.pet.shake { animation: shake .7s ease-in-out 3; }
+.pet.sleep { animation: sleepBreath 3s ease-in-out infinite; filter: saturate(.85) brightness(.97); }
+.pet.guitarist { animation: guitarPlay .7s ease-in-out infinite; }
+.pet.gamer { animation: gamePlay .5s ease-in-out infinite; }
+
+.bubble {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  max-width: calc(100% - 16px);
+  transform: translateX(-50%) scale(.8);
+  transform-origin: bottom center;
+  background: rgba(255, 255, 255, .97);
+  color: #333;
+  border: 2px solid #8ed4ea;
+  border-radius: 14px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.3;
+  box-shadow: 0 5px 14px rgba(72, 168, 200, .22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 5;
+}
+
+.bubble.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  margin-left: -8px;
+  border-width: 10px 8px 0;
+  border-style: solid;
+  border-color: #8ed4ea transparent transparent;
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 8px 6px 0;
+  border-style: solid;
+  border-color: #fff transparent transparent;
+  z-index: 1;
+}
+
+.zzz {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  color: #6aa9c9;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+  z-index: 6;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .9);
+}
+
+.zzz.show { opacity: 1; }
+
+.prop {
+  position: absolute;
+  left: calc(20px + var(--pet-size, 120px) / 2);
+  bottom: calc(12px - var(--pet-size, 120px) * .03);
+  transform: translateX(-50%) scale(.6);
+  transform-origin: center bottom;
+  width: calc(var(--pet-size, 120px) * .56);
+  height: calc(var(--pet-size, 120px) * .4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  z-index: 4;
+}
+
+.prop.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.prop .prop-art,
+.prop .paw-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.prop svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.prop .prop-art svg {
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .18));
+}
+
+.prop .paw-layer {
+  z-index: 2;
+}
+
+.prop.guitar .prop-art {
+  animation: guitarSway .7s ease-in-out infinite;
+  transform-origin: 62% 80%;
+}
+
+.prop.guitar .paw-strum {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: strum .35s ease-in-out infinite alternate;
+}
+
+.prop.guitar .paw-fret {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fret .7s ease-in-out infinite alternate;
+}
+
+.prop.guitar .strings {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: strumLines .35s ease-in-out infinite alternate;
+}
+
+.prop.switch .prop-art {
+  animation: consoleBob .5s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.prop.switch .paw-left,
+.prop.switch .paw-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tap .28s ease-in-out infinite alternate;
+}
+
+.prop.switch .paw-right { animation-delay: .14s; }
+
+.prop.switch .screen-glow { animation: screenFlash .45s steps(2, end) infinite; }
+
+.prop.switch .game-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gameDot 1s ease-in-out infinite;
+}
+
+.note, .spark {
+  position: absolute;
+  font-weight: 800;
+  opacity: 0;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .9);
+}
+
+.note { font-size: calc(var(--pet-size, 120px) * .15); color: #ff8fb1; }
+.spark { font-size: calc(var(--pet-size, 120px) * .13); color: #ffd85e; }
+
+.prop.guitar .n1 { left: 76%; top: 4%; animation: noteFloat 1.6s ease-out infinite; }
+.prop.guitar .n2 { left: 88%; top: 22%; color: #8ed4ea; animation: noteFloat 1.6s ease-out .6s infinite; }
+.prop.switch .sp1 { left: 46%; top: 2%; animation: sparkBlink .9s ease-in-out infinite; }
+.prop.switch .sp2 { left: 70%; top: 10%; animation: sparkBlink .9s ease-in-out .35s infinite; }
+
+@keyframes idle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes wave {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-14deg) scale(1.03); }
+  50% { transform: rotate(13deg); }
+  75% { transform: rotate(-9deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes jump {
+  0% { transform: translateY(0) scaleY(1); }
+  18% { transform: translateY(0) scaleY(.88); }
+  50% { transform: translateY(-62px) scaleY(1.06); }
+  78% { transform: translateY(0) scaleY(.94); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+@keyframes walk {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-14px) rotate(-4deg); }
+  50% { transform: translateX(0) rotate(0); }
+  75% { transform: translateX(14px) rotate(4deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotateY(0) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.05); }
+  100% { transform: rotateY(360deg) scale(1); }
+}
+
+@keyframes handstand {
+  0% { transform: rotate(0) translateY(0); }
+  25% { transform: rotate(80deg) translateY(-18px); }
+  55% { transform: rotate(180deg) translateY(-8px); }
+  80% { transform: rotate(120deg); }
+  100% { transform: rotate(0) translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-8px) rotate(-6deg); }
+  40% { transform: translateX(8px) rotate(6deg); }
+  60% { transform: translateX(-6px) rotate(-4deg); }
+  80% { transform: translateX(6px) rotate(4deg); }
+}
+
+@keyframes sleepBreath {
+  0%, 100% { transform: translateY(0) scale(1); opacity: .92; }
+  50% { transform: translateY(2px) scale(.995); opacity: .82; }
+}
+
+@keyframes guitarPlay {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
+}
+
+@keyframes gamePlay {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-2px) rotate(1deg); }
+}
+
+@keyframes guitarSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes strum {
+  0% { transform: translateY(-4px) rotate(-9deg); }
+  100% { transform: translateY(4px) rotate(9deg); }
+}
+
+@keyframes fret {
+  0%, 100% { transform: translateX(-2px); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes strumLines {
+  0% { opacity: .5; transform: scaleY(.75); }
+  100% { opacity: 1; transform: scaleY(1.2); }
+}
+
+@keyframes consoleBob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-2px) rotate(1deg); }
+}
+
+@keyframes tap {
+  0% { transform: translateY(-2px); }
+  100% { transform: translateY(3px); }
+}
+
+@keyframes screenFlash {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: .72; }
+}
+
+@keyframes gameDot {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(14px, -6px); }
+}
+
+@keyframes noteFloat {
+  0% { opacity: 0; transform: translate(0, 10px) scale(.6) rotate(-12deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(12px, -28px) scale(1.15) rotate(12deg); }
+}
+
+@keyframes sparkBlink {
+  0%, 100% { opacity: .15; transform: scale(.5); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
