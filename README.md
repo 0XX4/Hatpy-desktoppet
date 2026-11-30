@@ -1,5 +1,5 @@
 [README.md](https://github.com/user-attachments/files/35601265/README.md)
-# 水母狗桌宠
+# hatpy桌宠
 
 ![版本](https://img.shields.io/badge/version-1.4.3-blue)
 
