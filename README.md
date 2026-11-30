@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/35601265/README.md)
 # 水母狗桌宠
 
 ![版本](https://img.shields.io/badge/version-1.4.3-blue)
@@ -59,9 +60,11 @@
 
 支持 **Windows 10 / 11 x64**。请选择以下任一方式。
 
+> 下面的下载链接指向本仓库**最新 Release** 的附件；需要先发布 Release，链接才会生效，否则会显示 404。
+
 ### 方式一：安装包（推荐大多数用户）
 
-1. 从 Releases 页面下载 `水母狗桌宠-Setup-1.4.3.exe`。
+1. 下载安装包：[hatpy-desktoppet-1.4.3.exe](../../releases/latest/download/hatpy-desktoppet-1.4.3.exe)（也可打开 [Releases 页面](../../releases/latest) 手动下载）。
 2. 双击安装包，按向导操作。
 3. 可以自行选择安装目录；建议勾选“创建桌面快捷方式”。
 4. 点击“完成”后程序会自动运行，并在系统托盘出现小狗图标。
@@ -72,7 +75,7 @@
 
 ### 方式二：便携版（免安装）
 
-1. 从 Releases 页面下载 `水母狗桌宠-便携版-1.4.3.zip` 并解压。
+1. 下载便携版：[hatpy-desktoppet-1.4.3.zip](../../releases/latest/download/hatpy-desktoppet-1.4.3.zip) 并解压。
 2. 进入解压目录，双击 `水母狗桌宠.exe` 即可运行。
 3. 不需要安装，也不会向注册表写入安装信息。
 4. 如需开机自启，右键小狗或托盘图标勾选“开机自启动”即可，路径会指向当前 exe。
@@ -255,7 +258,7 @@ npm run pack     # 仅生成免安装目录，输出到 dist/win-unpacked/
 生成的安装包名称格式为：
 
 ```text
-水母狗桌宠-Setup-<version>.exe
+hatpy-desktoppet-<version>.exe
 ```
 
 ---
